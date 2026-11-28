@@ -2,10 +2,11 @@
 
 For every site with a known username: the known name must be FOUND and the
 site's unknown (or a random) name must be NOT_FOUND. Sites that fail twice in a
-row are disabled; disabled sites that pass again are re-enabled. Results go to
-core/corvid/data/sites.json (+ a markdown summary for the job log).
+row are disabled; disabled sites that pass again are re-enabled. sites.json is
+only rewritten when something actually changed, so the nightly job does not
+commit a 6 MB file every night.
 
-    python tools/validate_sites.py [--limit N] [--profile deep] [--summary out.md]
+    python tools/validate_sites.py [--limit N] [--concurrency 64] [--summary out.md]
 """
 
 from __future__ import annotations
@@ -34,7 +35,7 @@ async def validate(limit: int | None, concurrency: int) -> dict:
     settings = Settings(concurrency=concurrency, per_host=2, timeout=15)
     ctx = Ctx(settings=settings, net=make_net(settings))
     todo = [s for s in db["sites"] if s.get("known")][: limit or None]
-    stats = {"checked": 0, "ok": 0, "failed": 0, "blocked": 0, "disabled": 0, "enabled": 0}
+    stats = {"checked": 0, "ok": 0, "failed": 0, "blocked": 0, "disabled": 0, "enabled": 0, "changed": 0}
     failures = []
     sem = asyncio.Semaphore(concurrency)
 
@@ -49,28 +50,30 @@ async def validate(limit: int | None, concurrency: int) -> dict:
             stats["blocked"] += 1  # blocked/unreachable from CI: no verdict, keep state
             return
         good = a["status"] == S.FOUND and b["status"] == S.NOT_FOUND
-        v = site.setdefault("validation", {})
-        v["last"] = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+        before = (site.get("disabled"), site.get("fails", 0))
         if good:
             stats["ok"] += 1
-            v["fails"] = 0
+            site.pop("fails", None)
             if site.get("disabled") == "validation":
                 site.pop("disabled", None)
                 stats["enabled"] += 1
         else:
             stats["failed"] += 1
-            v["fails"] = v.get("fails", 0) + 1
+            site["fails"] = site.get("fails", 0) + 1
             failures.append((site["id"], a["status"], b["status"]))
-            if v["fails"] >= 2 and not site.get("disabled"):
+            if site["fails"] >= 2 and not site.get("disabled"):
                 site["disabled"] = "validation"
                 stats["disabled"] += 1
+        if (site.get("disabled"), site.get("fails", 0)) != before:
+            stats["changed"] += 1
 
     t0 = time.monotonic()
     await asyncio.gather(*(one(s) for s in todo))
     await ctx.net.close()
-    db["active"] = sum(1 for s in db["sites"] if not s.get("disabled"))
-    db["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    DB.write_text(json.dumps(db, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    if stats["changed"]:
+        db["active"] = sum(1 for s in db["sites"] if not s.get("disabled"))
+        db["generated"] = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        DB.write_text(json.dumps(db, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     stats["seconds"] = round(time.monotonic() - t0)
     stats["failures"] = failures[:200]
     return stats
@@ -83,9 +86,10 @@ def main() -> None:
     ap.add_argument("--summary")
     a = ap.parse_args()
     st = asyncio.run(validate(a.limit, a.concurrency))
-    lines = ["## Site validation", "", "| checked | ok | failed | blocked | disabled | re-enabled | seconds |",
-             "|---|---|---|---|---|---|---|",
-             f"| {st['checked']} | {st['ok']} | {st['failed']} | {st['blocked']} | {st['disabled']} | {st['enabled']} | {st['seconds']} |"]
+    lines = ["## Site validation", "", "| checked | ok | failed | blocked | disabled | re-enabled | changed | seconds |",
+             "|---|---|---|---|---|---|---|---|",
+             f"| {st['checked']} | {st['ok']} | {st['failed']} | {st['blocked']} | {st['disabled']} | {st['enabled']} "
+             f"| {st['changed']} | {st['seconds']} |"]
     if st["failures"]:
         lines += ["", "<details><summary>failures</summary>", ""] + [f"- `{i}` known={x} unknown={y}" for i, x, y in st["failures"]] + ["</details>"]
     out = "\n".join(lines)
