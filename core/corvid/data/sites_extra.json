@@ -1,0 +1,116 @@
+[
+ {
+  "id": "eksisozluk",
+  "name": "Ekşi Sözlük",
+  "url": "https://eksisozluk.com/biri/{u}",
+  "main": "https://eksisozluk.com",
+  "tags": [
+   "tr",
+   "forum",
+   "social"
+  ],
+  "check": {
+   "type": "status"
+  },
+  "known": [
+   "ssg"
+  ],
+  "unknown": "noonewouldeverusethis7x",
+  "protection": [
+   "cloudflare"
+  ]
+ },
+ {
+  "id": "uludagsozluk",
+  "name": "Uludağ Sözlük",
+  "url": "https://www.uludagsozluk.com/k/{u}/",
+  "main": "https://www.uludagsozluk.com",
+  "tags": [
+   "tr",
+   "forum",
+   "social"
+  ],
+  "check": {
+   "type": "status"
+  },
+  "known": [
+   "mehmet"
+  ],
+  "unknown": "zqxjv8kq3m2"
+ },
+ {
+  "id": "kizlarsoruyor",
+  "name": "Kızlar Soruyor",
+  "url": "https://www.kizlarsoruyor.com/uye/{u}",
+  "main": "https://www.kizlarsoruyor.com",
+  "tags": [
+   "tr",
+   "social",
+   "q&a"
+  ],
+  "check": {
+   "type": "status"
+  },
+  "known": [
+   "mehmet"
+  ],
+  "unknown": "zqxjv8kq3m2"
+ },
+ {
+  "id": "bionluk",
+  "name": "Bionluk",
+  "url": "https://bionluk.com/{u}",
+  "main": "https://bionluk.com",
+  "tags": [
+   "tr",
+   "freelance",
+   "business"
+  ],
+  "check": {
+   "type": "status"
+  },
+  "known": [
+   "mehmet"
+  ],
+  "unknown": "zqxjv8kq3m2"
+ },
+ {
+  "id": "onedio",
+  "name": "Onedio",
+  "url": "https://onedio.com/profil/{u}",
+  "main": "https://onedio.com",
+  "tags": [
+   "tr",
+   "news",
+   "social"
+  ],
+  "check": {
+   "type": "status"
+  },
+  "known": [
+   "mehmet"
+  ],
+  "unknown": "zqxjv8kq3m2"
+ },
+ {
+  "id": "donanimhaber",
+  "name": "DonanımHaber Forum",
+  "url": "https://forum.donanimhaber.com/profil/{u}",
+  "main": "https://forum.donanimhaber.com",
+  "tags": [
+   "tr",
+   "forum",
+   "tech"
+  ],
+  "check": {
+   "type": "message",
+   "found": [
+    "Profil:"
+   ]
+  },
+  "known": [
+   "mehmet"
+  ],
+  "unknown": "zqxjv8kq3m2"
+ }
+]
