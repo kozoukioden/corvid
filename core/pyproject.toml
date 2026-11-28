@@ -5,15 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "corvid-osint"
 version = "0.1.1"
-description = "CORVID — AI-powered OSINT suite: identity resolution across 11,000+ sites, breach intel, reverse image search and photo geolocation."
-readme = "../README.md"
+description = "Local OSINT engine: username search across ~12,000 sites, identity resolution, breach, image and geolocation lookups."
+readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 dependencies = [
   "curl_cffi>=0.17",
   "fastapi>=0.115",
   "uvicorn>=0.34",
-  "pydantic>=2.10",
   "jinja2>=3.1",
   "typer>=0.15",
   "rich>=13",
@@ -24,7 +23,6 @@ dependencies = [
   "dnspython>=2.6",
   "platformdirs>=4",
   "keyring>=25",
-  "orjson>=3.10",
   "pillow>=11",
   "numpy>=2",
   "opencv-python-headless>=4.9",
@@ -41,3 +39,9 @@ include = ["corvid*"]
 
 [tool.setuptools.package-data]
 corvid = ["data/*.json", "data/*.md"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
