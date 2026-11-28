@@ -1,0 +1,93 @@
+/* CORVID design tokens — three art directions, one system.
+   dossier: declassified field file (default, dark)
+   signal:  observatory / radar (dark, cool)
+   atlas:   cartographic field notes (light)                     */
+
+:root {
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --rail-w: 76px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 140ms;
+  --dur-2: 240ms;
+  --dur-3: 420ms;
+}
+
+:root,
+[data-theme="dossier"] {
+  --bg: #0e0d0b;
+  --bg-raise: #12110e;
+  --surface: #171511;
+  --surface-2: #1d1a15;
+  --line: #2a2620;
+  --line-strong: #3a342b;
+  --text: #ece6da;
+  --text-2: #d7cfc0;
+  --muted: #9a9283;
+  --accent: #ff7a1a;
+  --accent-text: #ff8a33;
+  --accent-ink: #140c04;
+  --accent-soft: rgba(255, 122, 26, 0.1);
+  --accent-2: #d7cfc0;
+  --ok: #8fcf8a;
+  --warn: #ffb547;
+  --danger: #ff6b5b;
+  --font-display: "Instrument Serif", "Times New Roman", serif;
+  --font-body: "IBM Plex Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --display-style: normal;
+  --contour: #c9bba0;
+  color-scheme: dark;
+}
+
+[data-theme="signal"] {
+  --bg: #05070a;
+  --bg-raise: #080c11;
+  --surface: #0b1118;
+  --surface-2: #0e1720;
+  --line: rgba(220, 228, 234, 0.08);
+  --line-strong: rgba(220, 228, 234, 0.16);
+  --text: #dce4ea;
+  --text-2: #c2ccd4;
+  --muted: #8a98a4;
+  --accent: #8fd6ff;
+  --accent-text: #a8e0ff;
+  --accent-ink: #04121c;
+  --accent-soft: rgba(143, 214, 255, 0.1);
+  --accent-2: #ffb547;
+  --ok: #7fe0b0;
+  --warn: #ffb547;
+  --danger: #ff7a7a;
+  --font-display: "Geist Variable", system-ui, sans-serif;
+  --font-body: "Geist Variable", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, monospace;
+  --contour: #8fd6ff;
+  color-scheme: dark;
+}
+
+[data-theme="atlas"] {
+  --bg: #ece7dc;
+  --bg-raise: #f3efe6;
+  --surface: #fbf8f1;
+  --surface-2: #f5f1e8;
+  --line: #cfc7b6;
+  --line-strong: #16140f;
+  --text: #16140f;
+  --text-2: #2e2a22;
+  --muted: #5e584c;
+  --accent: #c8361d;
+  --accent-text: #b02e17;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(200, 54, 29, 0.08);
+  --accent-2: #1f4fbf;
+  --ok: #2f7d4f;
+  --warn: #a5650a;
+  --danger: #b3261e;
+  --font-display: "Newsreader Variable", Georgia, serif;
+  --font-body: "Inter Tight Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+  --contour: #8c826f;
+  color-scheme: light;
+}

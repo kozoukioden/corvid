@@ -1,0 +1,26 @@
+[package]
+name = "corvid"
+version = "0.1.0"
+description = "CORVID — AI-powered OSINT suite"
+edition = "2021"
+
+[lib]
+name = "corvid_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rand = "0.8"
+
+[profile.release]
+codegen-units = 4
+lto = "thin"   # full LTO needs more RAM than an 8 GB laptop has during linking
+opt-level = "s"
+panic = "abort"
+strip = true
