@@ -5,7 +5,7 @@
     corvid sites stats | update
     corvid run email.lookup email=a@b.com   # any engine task, JSON events
     corvid investigate "find @handle and her mail x@y.com"
-    corvid mcp                         # MCP server (stdio) for Claude / Cursor
+    corvid mcp                         # MCP server (stdio) for MCP clients
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ from rich.text import Text
 
 from . import __version__
 
-app = typer.Typer(add_completion=False, no_args_is_help=True, help="CORVID — AI-powered OSINT suite")
+app = typer.Typer(add_completion=False, no_args_is_help=True, help="CORVID OSINT toolkit")
 sites_app = typer.Typer(help="Site database tools")
 app.add_typer(sites_app, name="sites")
 con = Console()

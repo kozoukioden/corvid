@@ -1,3 +1,3 @@
-"""CORVID — AI-powered OSINT suite."""
+"""CORVID OSINT engine."""
 
 __version__ = "0.1.1"
