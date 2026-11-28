@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "corvid-osint"
-version = "0.1.0"
+version = "0.1.1"
 description = "CORVID — AI-powered OSINT suite: identity resolution across 11,000+ sites, breach intel, reverse image search and photo geolocation."
 readme = "../README.md"
 requires-python = ">=3.11"

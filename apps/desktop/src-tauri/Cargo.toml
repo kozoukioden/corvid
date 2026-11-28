@@ -1,6 +1,6 @@
 [package]
 name = "corvid"
-version = "0.1.0"
+version = "0.1.1"
 description = "CORVID — AI-powered OSINT suite"
 edition = "2021"
 
