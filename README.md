@@ -38,19 +38,30 @@ npm install
 npm run tauri dev
 ```
 
+In dev mode the app starts the engine with `python -m corvid serve`; set `CORVID_PYTHON` if your interpreter has a different name.
+
 API keys are entered in the app's settings and stored in the Windows Credential Manager.
 
 ## Building
 
 ```bash
-pyinstaller tools/release/corvid-engine.spec   # engine -> build/engine
-cd apps/desktop && npm run tauri build          # installer (bundles the engine)
+pip install pyinstaller
+pyinstaller tools/release/corvid-engine.spec --distpath build/engine --workpath build/pyi
+cd apps/desktop && npm run tauri build    # NSIS installer, bundles build/engine
+```
+
+## Tests
+
+```bash
+pip install -e "core[test]" && pytest core
+cd apps/desktop && npm run typecheck
 ```
 
 ## Project layout
 
 ```
 core/corvid/       engine: CLI, local API server, MCP server, modules
+core/tests/        engine tests
 apps/desktop/      Tauri + React app
 tools/             site list builder, validator, benchmark, release spec
 ```
