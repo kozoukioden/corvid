@@ -1,6 +1,6 @@
 [package]
 name = "corvid"
-version = "0.1.1"
+version = "0.1.2"
 description = "CORVID desktop shell"
 edition = "2021"
 

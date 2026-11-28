@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "corvid-osint"
-version = "0.1.1"
+version = "0.1.2"
 description = "Local OSINT engine: username search across ~12,000 sites, identity resolution, breach, image and geolocation lookups."
 readme = "README.md"
 requires-python = ">=3.11"
