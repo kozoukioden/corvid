@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
@@ -15,9 +16,36 @@ import keyring
 from platformdirs import user_config_dir, user_data_dir
 
 APP = "corvid"
-CONFIG_DIR = Path(os.environ.get("CORVID_CONFIG_DIR") or user_config_dir(APP, appauthor=False))
-DATA_DIR = Path(os.environ.get("CORVID_DATA_DIR") or user_data_dir(APP, appauthor=False))
+# On Windows the installer puts the app in %LOCALAPPDATA%\CORVID, which is the same folder as
+# %LOCALAPPDATA%\corvid (case-insensitive), so user data goes under the app identifier instead.
+DIR_NAME = "io.github.kozoukioden.corvid" if os.name == "nt" else APP
+CONFIG_DIR = Path(os.environ.get("CORVID_CONFIG_DIR") or user_config_dir(DIR_NAME, appauthor=False))
+DATA_DIR = Path(os.environ.get("CORVID_DATA_DIR") or user_data_dir(DIR_NAME, appauthor=False))
 SETTINGS_FILE = CONFIG_DIR / "settings.json"
+
+LEGACY_ITEMS = ("settings.json", "corvid.db", "corvid.db-wal", "corvid.db-shm",
+                "archive", "cache", "models", "reports", "uploads")
+
+
+def migrate_legacy(old: Path, new: Path) -> list[str]:
+    """Move data written by 0.1.x (%LOCALAPPDATA%\\corvid) into the new folder, once."""
+    if old == new or not old.is_dir() or (new / "corvid.db").exists() or (new / "settings.json").exists():
+        return []
+    moved = []
+    for name in LEGACY_ITEMS:
+        src = old / name
+        if src.exists() and not (new / name).exists():
+            new.mkdir(parents=True, exist_ok=True)
+            try:
+                shutil.move(str(src), str(new / name))
+                moved.append(name)
+            except OSError:
+                pass
+    return moved
+
+
+if os.name == "nt" and not os.environ.get("CORVID_DATA_DIR") and not os.environ.get("CORVID_CONFIG_DIR"):
+    migrate_legacy(Path(user_data_dir(APP, appauthor=False)), DATA_DIR)
 
 # Keys a user may store. Values go to the OS keychain.
 SECRET_NAMES = (

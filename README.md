@@ -70,7 +70,7 @@ The site list is rebuilt with `tools/build_sites.py` and checked nightly by `too
 
 ## Notes
 
-The engine only listens on 127.0.0.1 and requires a per-launch token. Data stays in `%LOCALAPPDATA%\corvid`.
+The engine only listens on 127.0.0.1 and requires a per-launch token. Data stays in `%LOCALAPPDATA%\io.github.kozoukioden.corvid`.
 
 Use it only for lawful purposes and on targets you are allowed to investigate.
 

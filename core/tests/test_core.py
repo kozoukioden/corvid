@@ -90,3 +90,15 @@ def test_perceptual_hash_survives_resize():
     other = vision.hashes(_jpeg(Image.fromarray(rng.integers(0, 255, (64, 64, 3), dtype=np.uint8)).resize((256, 256))))
     assert vision.hamming(a["phash"], b["phash"]) <= 6
     assert vision.hamming(a["phash"], other["phash"]) > 16
+
+
+def test_migrate_legacy(tmp_path):
+    from corvid.config import migrate_legacy
+    old, new = tmp_path / "corvid", tmp_path / "new"
+    (old / "reports").mkdir(parents=True)
+    (old / "corvid.db").write_bytes(b"db")
+    (old / "corvid.exe").write_bytes(b"exe")
+    assert sorted(migrate_legacy(old, new)) == ["corvid.db", "reports"]
+    assert (new / "corvid.db").read_bytes() == b"db"
+    assert (old / "corvid.exe").exists() and not (new / "corvid.exe").exists()
+    assert migrate_legacy(old, new) == []
