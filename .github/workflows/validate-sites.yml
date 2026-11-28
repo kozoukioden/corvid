@@ -1,0 +1,33 @@
+name: validate-sites
+
+on:
+  schedule:
+    - cron: "17 2 * * *"   # nightly, 02:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine
+        run: pip install -e core
+      - name: Validate detectors
+        run: python tools/validate_sites.py --summary summary.md
+      - name: Job summary
+        run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish updated database
+        run: |
+          if git diff --quiet core/corvid/data/sites.json; then exit 0; fi
+          git config user.name "corvid-bot"
+          git config user.email "corvid-bot@users.noreply.github.com"
+          git add core/corvid/data/sites.json
+          git commit -m "sites: nightly validation"
+          git push
