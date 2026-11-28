@@ -545,7 +545,9 @@
 .cluster--confirmed .mono-av {
   border-color: var(--accent);
 }
-.cluster--probable .cluster__head,
+.cluster--probable .cluster__head {
+  border-bottom-style: dashed;
+}
 .cluster--probable .hit {
   border-style: dashed;
 }
