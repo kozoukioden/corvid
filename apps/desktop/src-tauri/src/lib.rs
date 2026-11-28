@@ -1,10 +1,11 @@
 //! CORVID desktop shell.
 //!
 //! Spawns the Python engine on a free loopback port with a random per-launch
-//! token, hands {port, token} to the UI, and kills the engine on exit.
+//! token, hands {port, token} to the UI, and kills the engine on exit. The engine
+//! also gets our PID and shuts itself down if this process dies without cleanup.
 //! Engine resolution order:
-//!   1. bundled sidecar `corvid-engine(.exe)` next to the app executable (release)
-//!   2. `CORVID_PYTHON` env var or `python`, running `-m corvid serve` from ../../core (dev)
+//!   1. bundled `engine/corvid-engine(.exe)` or `corvid-engine(.exe)` next to the app executable (release)
+//!   2. `CORVID_PYTHON` env var or `python`, running `-m corvid serve` from the repo's `core/` (dev)
 
 use rand::{distributions::Alphanumeric, Rng};
 use serde::Serialize;
@@ -66,6 +67,7 @@ fn engine_command(port: u16, token: &str) -> Command {
         c
     };
     cmd.env("CORVID_TOKEN", token)
+        .env("CORVID_PARENT_PID", std::process::id().to_string())
         .env("PYTHONUTF8", "1")
         .stdin(Stdio::null())
         .stdout(Stdio::null())

@@ -37,9 +37,13 @@ def create_app(token: str) -> FastAPI:
 
     @asynccontextmanager
     async def lifespan(_app):
-        bg = asyncio.create_task(background(state))
+        bg = [asyncio.create_task(background(state))]
+        ppid = os.environ.get("CORVID_PARENT_PID", "")
+        if ppid.isdigit():
+            bg.append(asyncio.create_task(watch_parent(int(ppid))))
         yield
-        bg.cancel()
+        for t in bg:
+            t.cancel()
 
     app = FastAPI(title="CORVID", version=__version__, docs_url=None, redoc_url=None, lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=ALLOWED_ORIGINS, allow_methods=["*"],
@@ -169,6 +173,32 @@ async def background(state: dict) -> None:
             finally:
                 await net.close()
         await asyncio.sleep(600)
+
+
+def parent_alive(pid: int) -> bool:
+    if os.name == "nt":
+        import ctypes
+        k32 = ctypes.windll.kernel32
+        h = k32.OpenProcess(0x00100000, False, pid)  # SYNCHRONIZE
+        if not h:
+            return False
+        try:
+            return k32.WaitForSingleObject(h, 0) == 0x102  # WAIT_TIMEOUT -> still running
+        finally:
+            k32.CloseHandle(h)
+    try:
+        os.kill(pid, 0)
+        return True
+    except OSError:
+        return False
+
+
+async def watch_parent(pid: int) -> None:
+    """Exit when the desktop app that started us is gone (crash, task manager kill)."""
+    while True:
+        await asyncio.sleep(3)
+        if not parent_alive(pid):
+            os._exit(0)
 
 
 def _warm() -> None:
