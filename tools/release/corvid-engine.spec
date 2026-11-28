@@ -2,8 +2,12 @@
 #   pyinstaller tools/release/corvid-engine.spec --distpath build/engine --workpath build/pyi
 from PyInstaller.utils.hooks import collect_data_files, collect_submodules
 
+import os
 import sys
-sys.path.insert(0, "../../core")
+
+ROOT = os.path.abspath(os.path.join(SPECPATH, "..", ".."))
+CORE = os.path.join(ROOT, "core")
+sys.path.insert(0, CORE)
 from corvid.modules import ALL as _MODULES  # noqa: E402
 
 hidden = (
@@ -23,8 +27,8 @@ datas = (
 )
 
 a = Analysis(
-    ["engine_entry.py"],
-    pathex=["../../core"],
+    [os.path.join(SPECPATH, "engine_entry.py")],
+    pathex=[CORE],
     hiddenimports=hidden,
     datas=datas,
     excludes=[
@@ -36,5 +40,5 @@ a = Analysis(
 )
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="corvid-engine", console=True,
-          icon="../../apps/desktop/src-tauri/icons/icon.ico", upx=False)
+          icon=os.path.join(ROOT, "apps", "desktop", "src-tauri", "icons", "icon.ico"), upx=False)
 coll = COLLECT(exe, a.binaries, a.datas, name="corvid-engine", upx=False)

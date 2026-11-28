@@ -153,7 +153,7 @@ def investigate(request: str, depth: int = 1, profile: str = "quick", lang: str 
     def on(ev):
         t = ev.get("type")
         if t == "auto.plan":
-            con.print(f"[bold #FF8A33]plan[/] seeds: " + ", ".join(f"{s['kind']}={s['value']}" for s in ev["seeds"]))
+            con.print("[bold #FF8A33]plan[/] seeds: " + ", ".join(f"{s['kind']}={s['value']}" for s in ev["seeds"]))
         elif t == "auto.step":
             con.print(f"[dim]{ev['status']:7s}[/] {ev['seed']['kind']}={ev['seed']['value']} (depth {ev['depth']})"
                       + (f" → {ev.get('found')} findings" if ev["status"] == "done" else ""))
