@@ -59,9 +59,11 @@ async def validate(limit: int | None, concurrency: int) -> dict:
                 stats["enabled"] += 1
         else:
             stats["failed"] += 1
-            site["fails"] = site.get("fails", 0) + 1
             failures.append((site["id"], a["status"], b["status"]))
-            if site["fails"] >= 2 and not site.get("disabled"):
+            if site.get("disabled"):
+                return  # already off: counting further fails would rewrite the file every night
+            site["fails"] = site.get("fails", 0) + 1
+            if site["fails"] >= 2:
                 site["disabled"] = "validation"
                 stats["disabled"] += 1
         if (site.get("disabled"), site.get("fails", 0)) != before:
