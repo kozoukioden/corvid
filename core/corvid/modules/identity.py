@@ -63,7 +63,9 @@ NOT_NAME = {"profile", "profil", "user", "users", "sign", "up", "login", "log", 
             "members", "mega", "stories", "posts", "blog", "shop", "store", "music", "gaming", "games", "tv", "news",
             "media", "the", "documentaires", "kwejki", "użytkownika", "uye", "üye", "hesabı", "kullanıcı", "community",
             "forum", "portfolio", "projects", "repositories", "overview", "not", "found", "error", "loading", "app",
-            "albums", "album", "freelancer", "developer", "artist", "by"}
+            "albums", "album", "freelancer", "developer", "artist", "by", "contact", "support", "help", "center",
+            "centre", "terms", "cookie", "cookies", "settings", "download", "dashboard", "subscribe", "followers",
+            "following", "explore", "discover", "trending", "feed", "register", "signup", "signin", "about"}
 
 
 def person_like(n: str) -> bool:
