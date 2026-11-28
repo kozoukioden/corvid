@@ -4,6 +4,15 @@ Desktop OSINT toolkit for Windows. Searches a username, e-mail, phone number, na
 
 Built with Tauri + React for the UI and a Python engine that runs locally.
 
+![Identity view](.github/screenshots/identity.png)
+
+## Screenshots
+
+| | |
+|---|---|
+| ![Start screen](.github/screenshots/home.png) | ![Username scan in progress](.github/screenshots/scan.png) |
+| ![Domain lookup](.github/screenshots/domain.png) | ![Photo geolocation](.github/screenshots/geo.png) |
+
 ## Features
 
 - **Username search** across ~12,000 sites (Sherlock, Maigret and WhatsMyName lists merged, plus a few Turkish sites). Every hit is re-checked with a random username to cut false positives; blocked pages are reported as unverified instead of "not found".
